@@ -31,12 +31,18 @@ existing install (`INSTALL_FAILED_UPDATE_INCOMPATIBLE`). The key is **not** in t
 
 Where the key and password live:
 
-- Password: in the Instinct vault, entry name **VideoBox release keystore** (login kind; the
-  password field holds it, the username field holds this same pointer text).
-- Keystore file: a private copy on the owner's Google Drive (`videobox-release.jks`,
-  file id `1Y83jw2k5zIuKT2Bpb65yIu9WLo0mCB0X`, not shared) and a copy at
-  `/workspace/videobox/videobox.jks` on the build machine.
-  SHA-256 of the keystore file: `54db0929607402b7f3f084ef03cad7a7b23d0f2491a8398e070f5066638bbdf5`.
+Both the key file and its passwords are on the owner's Google Drive, in his own account and not
+shared with anyone. That is the copy to retrieve:
+
+- `videobox-release.jks` — file id `1Y83jw2k5zIuKT2Bpb65yIu9WLo0mCB0X`
+  SHA-256 of the file: `54db0929607402b7f3f084ef03cad7a7b23d0f2491a8398e070f5066638bbdf5`
+- `videobox-keystore-NOTES.txt` — file id `1P3ThWXd--Ti1EX4aMEhqjcVFM0tFojBW`
+  The alias, the store password and the key password (same value for both) are written inside it.
+
+The passwords are also in the Instinct vault as the login entry **VideoBox release keystore**
+(password field = the store/key password; username field = a note pointing back here). The vault is
+the user-facing copy; the Drive notes file is the one a build needs to read, because the vault does
+not hand its secrets back to an automated build.
 
 Signing command (Android build-tools `apksigner`):
 
